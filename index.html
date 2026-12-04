@@ -53,12 +53,6 @@
       letter-spacing: -0.04em;
     }
 
-    .prompt {
-      margin: 14px 0 30px;
-      color: #536177;
-      font-size: 1.05rem;
-    }
-
     .options {
       display: flex;
       justify-content: center;
@@ -130,7 +124,6 @@
   <main>
     <p class="eyebrow">Quick check-in</p>
     <h1>Have you done a 6W2H?</h1>
-    <p class="prompt">Choose an answer to see what to do next.</p>
     <div class="options" aria-label="Choose your answer">
       <button type="button" id="yes">Yes</button>
       <button type="button" class="secondary" id="no">No</button>
@@ -140,6 +133,7 @@
   <script>
     const answer = document.getElementById("answer");
     const showContact = () => {
+      document.querySelector(".options").hidden = true;
       answer.replaceChildren("Call Jordan ");
       const phoneLink = document.createElement("a");
       phoneLink.href = "tel:+17176585310";
